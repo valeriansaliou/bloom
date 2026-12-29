@@ -407,13 +407,13 @@ Connected to bloom.local.
 Escape character is '^]'.
 CONNECTED <bloom v1.0.0>
 HASHREQ hxHw4AXWSS
-HASHRES 753a5309
+HASHRES 1653db834c63bd56
 STARTED
 SHARD 1
 OK
-FLUSHB 2eb6c00c
+FLUSHB 7982724c373e423a
 OK
-FLUSHA b44c6f8e
+FLUSHA 678bd760e680bf03
 OK
 PING
 PONG
@@ -422,7 +422,7 @@ ENDED quit
 Connection closed by foreign host.
 ```
 
-**Notice: before any command can be issued, Bloom requires the client to validate its hasher function against the Bloom internal hasher (done with the `HASHREQ` and `HASHRES` exchange). FarmHash is used to hash keys, using the FarmHash.fingerprint32(), which computed results may vary between architectures. This way, most weird Bloom Control issues are prevented in advance.**
+**Notice: before any command can be issued, Bloom requires the client to validate its hasher function against the Bloom internal hasher (done with the `HASHREQ` and `HASHRES` exchange). FarmHash is used to hash keys, using the FarmHash.fingerprint64(), which computed results may vary between architectures. This way, most weird Bloom Control issues are prevented in advance.**
 
 **📦 Bloom Control Libraries:**
 

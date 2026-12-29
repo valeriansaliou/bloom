@@ -81,7 +81,7 @@ impl ProxyServe {
 
         let (headers, auth, shard) = ProxyHeader::parse_from_request(parts.headers);
 
-        let auth_hash = CacheRoute::hash_auth(&auth);
+        let auth_hash = CacheRoute::hash(&auth);
 
         let origin = headers
             .get(header::ORIGIN)
