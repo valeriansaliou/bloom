@@ -43,6 +43,7 @@ const LINE_END_GAP: usize = 1;
 const MAX_LINE_SIZE: usize = COMMAND_SIZE + ROUTE_HASH_SIZE + LINE_END_GAP + 1;
 const HASH_VALUE_SIZE: usize = 10;
 const HASH_RESULT_SIZE: usize = 7 + ROUTE_HASH_SIZE + LINE_END_GAP + 1;
+const HASH_BITS: usize = ROUTE_HASH_SIZE * 4;
 const SHARD_INITIAL: ControlShard = 0;
 const TCP_TIMEOUT_NON_ESTABLISHED: u64 = 20;
 
@@ -171,11 +172,11 @@ impl ControlHandle {
             .collect();
         let test_hash = CacheRoute::hash(test_value.as_str());
 
-        write!(stream, "HASHREQ {}{}", test_value, LINE_FEED).expect("write failed");
+        write!(stream, "HASHREQ {} {}{}", test_value, HASH_BITS, LINE_FEED).expect("write failed");
 
         debug!(
-            "sent hasher request: {} and expecting hash: {}",
-            test_value, test_hash
+            "sent hasher request: {} ({} bits) and expecting hash: {}",
+            test_value, HASH_BITS, test_hash
         );
 
         loop {
