@@ -172,5 +172,10 @@ mod tests {
             CacheRoute::hash_auth("7gCq81kzO5").len() > ROUTE_HASH_SIZE,
             "Auth hash (64-bit) should be wider than the route hash (32-bit)"
         );
+        assert_eq!(
+            CacheRoute::hash_auth("7gCq81kzO5"),
+            "f2ba75650a8771ad".to_string(),
+            "Auth hash should be stable"
+        );
     }
 }
