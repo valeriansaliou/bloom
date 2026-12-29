@@ -110,7 +110,7 @@ dependencies = [
 
 [[package]]
 name = "bloom-server"
-version = "1.41.0"
+version = "1.41.1"
 dependencies = [
  "bytes",
  "clap",
