@@ -18,24 +18,24 @@ doc = false
 
 [dependencies]
 log = { version = "0.4", features = ["std"] }
-toml = "1.1"
-clap = { version = "4.5", features = ["std", "cargo"] }
+toml = "1.2"
+clap = { version = "4.6", features = ["std", "cargo"] }
 lazy_static = "1.4"
 serde = "1.0"
 serde_derive = "1.0"
 time-format = "1.2"
 httparse = "1.3"
 http-body-util = "0.1"
-hyper = { version = "1.9", features = ["http1", "server"] }
+hyper = { version = "1.13", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["client-legacy", "http1"] }
-tokio = { version = "1.52", features = ["rt-multi-thread", "macros"] }
-redis = { version = "1.2", features = ["tokio-comp", "connection-manager"] }
+tokio = { version = "1.55", features = ["rt-multi-thread", "macros"] }
+redis = { version = "1.8", features = ["tokio-comp", "connection-manager"] }
 farmhash = "1.1"
-zstd = "0.13"
+zstd = "0.14"
 rand = "0.10"
-bytes = "1.11"
+bytes = "1.12"
 regex = "1.8"
-itertools = "0.14"
+itertools = "0.16"
 
 [profile.dev]
 opt-level = 0

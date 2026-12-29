@@ -14,7 +14,7 @@ use httparse;
 use hyper::body::Incoming;
 use hyper::header::{self, HeaderMap, HeaderName, HeaderValue};
 use hyper::{Method, Request, Response, StatusCode, Uri, Version};
-use itertools::{Itertools, Position};
+use itertools::Itertools;
 
 use super::header::ProxyHeader;
 use super::lock::ProxyLock;
@@ -506,7 +506,7 @@ impl ProxyServe {
                 body.push_str(line);
 
                 // Append line feed character?
-                if let Position::First | Position::Middle = position {
+                if !position.is_last {
                     body.push_str(LINE_FEED);
                 }
             }
