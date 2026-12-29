@@ -66,6 +66,19 @@ impl CacheRoute {
 
         format!("{:x}", farmhash::fingerprint32(value.as_bytes()))
     }
+
+    pub fn hash_auth(value: &str) -> String {
+        debug!("hashing auth value: {}", value);
+
+        // Notice: the authorization namespace uses a wider 64-bit fingerprint \
+        //   than routes and buckets. It is the only hash that isolates one \
+        //   user's cached responses from another's, so a collision here would \
+        //   leak private data across users. A route or bucket collision, by \
+        //   contrast, is scoped to a single authorization namespace and can \
+        //   therefore only ever affect the very user that caused it, which is \
+        //   why those stay on the cheaper 32-bit fingerprint.
+        format!("{:x}", farmhash::fingerprint64(value.as_bytes()))
+    }
 }
 
 #[cfg(test)]
@@ -142,6 +155,22 @@ mod tests {
             ROUTE_HASH_SIZE,
             CacheRoute::hash("7gCq81kzO5").len(),
             "Route size should be 8 (dynamic)"
+        );
+    }
+
+    #[test]
+    fn it_hashes_auth_wider_than_routes() {
+        // The authorization hash must use a distinct, wider fingerprint than \
+        //   the route hash, so that users cannot collide into one another's \
+        //   cached responses.
+        assert_ne!(
+            CacheRoute::hash("7gCq81kzO5"),
+            CacheRoute::hash_auth("7gCq81kzO5"),
+            "Auth hash must differ from the 32-bit route hash"
+        );
+        assert!(
+            CacheRoute::hash_auth("7gCq81kzO5").len() > ROUTE_HASH_SIZE,
+            "Auth hash (64-bit) should be wider than the route hash (32-bit)"
         );
     }
 }
